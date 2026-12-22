@@ -1,0 +1,2 @@
+classes inside this package does one specific job for the rest of the program, if it is not a game
+object and doesn't touch the UI, then it belongs inside this package
