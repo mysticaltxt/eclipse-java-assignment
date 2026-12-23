@@ -10,31 +10,21 @@ import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
-
+import application.GameState;
+import javafx.fxml.FXMLLoader;
 
 public class Main extends Application {
-	private int testScore = 0;
 	
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-			Label scoreLabel = new Label("Test Score: 0");
-			Button scoreButton = new Button("Click");
-			
-			scoreButton.setOnAction(new EventHandler<ActionEvent>() {
-				@Override
-				public void handle(ActionEvent e) {
-					testScore++;
-					scoreLabel.setText("Test Score: " + testScore);
-				}
-			});
-			VBox root = new VBox(10, scoreLabel, scoreButton);
-			
-			Scene scene = new Scene(root,800,800);
-			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
-			primaryStage.setScene(scene);
+			primaryStage.setTitle("Shellbound");
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Main.fxml"));
+		    primaryStage.setScene(new Scene(loader.load()));
 			primaryStage.show();
-		} catch(Exception e) {
+			
+		} 
+		catch(Exception e) {
 			e.printStackTrace();
 		}
 	}
