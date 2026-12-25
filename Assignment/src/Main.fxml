@@ -15,5 +15,6 @@
          </graphic>
       </Button>
       <Label fx:id="scoreLabel" layoutX="7.0" layoutY="617.0" text="Shells: 0" />
+      <Button layoutX="216.0" layoutY="217.0" mnemonicParsing="false" text="Button" />
    </children>
 </AnchorPane>

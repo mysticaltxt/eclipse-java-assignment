@@ -4,5 +4,5 @@ public enum Currency {
 	SHELL,
 	FISH,
 	PLANKS,
-	COINs //rebirth currency?
+	COINS //rebirth currency?
 }
