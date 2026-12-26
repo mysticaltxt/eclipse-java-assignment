@@ -21,12 +21,8 @@ public class PassiveUpgrade extends Upgrades {
     }
 
     @Override
-    public long clickBonus() { 
-    	return 0; 
-    }
-
-    @Override
-    public long currencyPerSecond() { 
-    	return (long) getPower() * getLevel(); 
+    public void apply() { 
+    	GameState.income.merge(getProducesType(), getPower(), (a, b) -> a + b);
+    	// adds the power to the current income
     }
 }
