@@ -14,7 +14,24 @@
             <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" style="-fx-image: url('/images/shell.png'); -fx-fit-width: 150; -fx-fit-height: 150;" />
          </graphic>
       </Button>
-      <Label fx:id="scoreLabel" layoutX="7.0" layoutY="617.0" text="Shells: 0" />
+      <VBox layoutX="20" layoutY="20" spacing="5"
+      style="-fx-background-color: rgba(0,0,0,0.6);
+             -fx-padding: 15;
+             -fx-background-radius: 12;">
+
+    <Label fx:id="scoreLabel"
+           text="Shells: 0" textFill="WHITE" />
+
+    <Label fx:id="goldenShellLabel"
+           text="Golden Shells: 0" textFill="GOLD" />
+
+    <Label fx:id="goldenChanceLabel"
+           text="Golden Shell Chance: 1%" textFill="WHITE" />
+
+    <Label fx:id="goldenMessageLabel"
+           text="" textFill="GOLD" />
+
+</VBox>
       <Button layoutX="216.0" layoutY="217.0" mnemonicParsing="false" text="Button" />
    </children>
 </AnchorPane>
