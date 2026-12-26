@@ -66,5 +66,11 @@ public abstract class Upgrades {
     public void resetLevel() { 
     	level = 0; 
     }
+    
+    // restore level from saved game
+    public void restoreLevel(long savedLevel) {
+        this.level = savedLevel;
+    }
+    
 }
 

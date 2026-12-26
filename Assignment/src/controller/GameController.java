@@ -45,6 +45,7 @@ public class GameController {
 		
 	    // spawns labels
 	    updateScore();
+	    
 	    startIncome();
 	}
 	

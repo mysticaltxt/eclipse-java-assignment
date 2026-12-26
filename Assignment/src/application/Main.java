@@ -5,8 +5,14 @@ import javafx.stage.Stage;
 import javafx.scene.Scene;
 import java.util.ArrayList;
 import javafx.fxml.FXMLLoader;
+import java.io.IOException;
+import javafx.scene.control.Alert;
 
 public class Main extends Application {
+	
+	// auto save
+	private boolean saveOnExit = false;
+	
 	public static ArrayList<Upgrades> upgrades = new ArrayList<>(); // stores upgrades
 	
 	
@@ -18,24 +24,57 @@ public class Main extends Application {
 		aList.add(new PassiveUpgrade("Fish for Driftwood", "There are trees on the sea, what?", 1000, Currency.FISH, 1, Currency.PLANKS));
 		return aList;
 	}
+	
  	@Override
-	public void start(Stage primaryStage) {
-		try {
-			
-			
+	public void start(Stage primaryStage) throws IOException {
+		
+ 		// load game before
+ 		try {
+ 			
+ 			SaveManager.load();
+ 			
+ 		} catch (IOException | IllegalArgumentException e) {
+ 	        new Alert(Alert.AlertType.ERROR,
+ 	                "Failed to load game.").showAndWait();
+ 	        return;
+ 	    }
+				
 			primaryStage.setTitle("Shellbound");
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Main.fxml"));
 		    primaryStage.setScene(new Scene(loader.load()));
+		    
+		    // save game when close
+		    primaryStage.setOnCloseRequest(event -> {
+		        try {
+		            SaveManager.save();
+		            
+		            saveOnExit = false;
+		            
+		        } catch (IOException e) {
+		            event.consume();
+		            new Alert(Alert.AlertType.ERROR,
+		                    "Failed to save game.").showAndWait();
+		        }
+		    });
+		    
 		    primaryStage.setResizable(false);
 			primaryStage.show();
 			
+			//backup save
+			saveOnExit = true;
+			
 		} 
-		catch(Exception e) {
-			e.printStackTrace();
-		}
-	}
-	
-	
+ 	
+ 	// backup autosave
+ 	@Override
+ 	public void stop() throws IOException {
+
+ 	    if (saveOnExit) {
+
+ 	        SaveManager.save();
+ 	    }
+ 	}
+ 	
 	
 	public static void main(String[] args) {
 		launch(args);
