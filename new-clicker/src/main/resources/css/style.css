@@ -1,0 +1,113 @@
+/* TAMPILAN UTAMA */
+
+.root {
+
+    -fx-padding: 18;
+
+    -fx-font-family: "Arial";
+
+    -fx-font-size: 14px;
+
+    -fx-background-color:
+        linear-gradient(
+            to bottom,
+            warna-laut,
+            #081729 46%
+        );
+}
+
+
+/* TULISAN */
+
+.label {
+
+    -fx-text-fill: #d6eaf5;
+}
+
+
+/* JUDUL GAME */
+
+.judul {
+
+    -fx-font-size: 23px;
+
+    -fx-font-weight: bold;
+
+    -fx-text-fill: warna-aksen;
+}
+
+
+/* INFORMASI SALDO */
+
+.saldo {
+
+    -fx-text-fill: white;
+
+    -fx-font-weight: bold;
+}
+
+
+/* TOMBOL BIASA */
+
+.button,
+.toggle-button {
+
+    -fx-background-color: #23465e;
+
+    -fx-text-fill: white;
+
+    -fx-padding: 8 14;
+
+    -fx-background-radius: 9;
+
+    -fx-cursor: hand;
+}
+
+
+/* TOMBOL UTAMA */
+
+.utama,
+.toggle-button:selected {
+
+    -fx-background-color: warna-aksen;
+
+    -fx-text-fill: #102038;
+
+    -fx-font-weight: bold;
+}
+
+
+.utama {
+
+    -fx-pref-width: 320;
+}
+
+
+/* KETIKA MOUSE DI ATAS TOMBOL */
+
+.button:hover {
+
+    -fx-opacity: 0.85;
+}
+
+
+/* TOMBOL BELUM AKTIF */
+
+.button:disabled {
+
+    -fx-opacity: 0.57;
+}
+
+
+/* HP BOSS */
+
+.progress-bar {
+
+    -fx-accent: warna-aksen;
+}
+
+
+.progress-bar .track {
+
+    -fx-background-color: #274360;
+}

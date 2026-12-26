@@ -1,0 +1,58 @@
+.root, .game-root {
+    -fx-font-family: "Arial";
+    -fx-background-color: rgba(2, 20, 42, 0.28);
+}
+.game-root { -fx-background-insets: 0; }
+.header-card {
+    -fx-background-color: linear-gradient(to right, rgba(2,25,48,.80), rgba(8,68,91,.72));
+    -fx-background-radius: 18px; -fx-padding: 14px 20px;
+    -fx-border-color: rgba(143,235,244,.34); -fx-border-radius: 18px;
+}
+.game-title { -fx-font-size: 27px; -fx-font-weight: 900; -fx-text-fill: #fff0c6; -fx-effect: dropshadow(gaussian,rgba(0,0,0,.65),14,.3,0,3); }
+.subtitle { -fx-text-fill: #c4eaf2; -fx-font-size: 11px; }
+.section-title { -fx-text-fill: #ffe6a6; -fx-font-size: 13px; -fx-font-weight: bold; }
+.world-title { -fx-text-fill: #a7fff2; -fx-font-size: 18px; -fx-font-weight: 900; }
+.glass-panel, .click-panel {
+    -fx-background-color: linear-gradient(to bottom right, rgba(3,27,52,.92), rgba(4,62,82,.88));
+    -fx-background-radius: 18px; -fx-padding: 15px;
+    -fx-border-color: rgba(122,226,237,.38); -fx-border-radius: 18px;
+    -fx-effect: dropshadow(gaussian,rgba(0,0,0,.35),18,.25,0,6);
+}
+.stat-name { -fx-text-fill: #8ed0dc; -fx-font-size: 10px; -fx-font-weight: bold; }
+.stat-value { -fx-text-fill: #fff1ce; -fx-font-size: 16px; -fx-font-weight: bold; }
+.shell-button {
+    -fx-background-color: radial-gradient(center 50% 40%, radius 70%, rgba(255,255,255,.22), rgba(20,105,130,.18));
+    -fx-background-radius: 100%; -fx-min-width: 210px; -fx-min-height: 210px;
+    -fx-pref-width: 210px; -fx-pref-height: 210px; -fx-cursor: hand;
+    -fx-border-color: rgba(255,231,170,.85); -fx-border-width: 3px; -fx-border-radius: 100%;
+    -fx-effect: dropshadow(gaussian,rgba(90,232,255,.48),25,.28,0,0);
+}
+.shell-button:hover { -fx-scale-x: 1.045; -fx-scale-y: 1.045; -fx-effect: dropshadow(gaussian,#a1fff5,32,.45,0,0); }
+.shell-button:pressed { -fx-scale-x: .94; -fx-scale-y: .94; }
+.auto-button { -fx-background-color: linear-gradient(to right,#176f7e,#21a5a0); -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10px; -fx-padding: 10px 16px; -fx-cursor: hand; }
+.upgrade-card { -fx-background-color: linear-gradient(to right,rgba(14,81,103,.94),rgba(11,53,82,.94)); -fx-background-radius: 12px; -fx-padding: 11px; -fx-border-color: rgba(110,214,218,.25); -fx-border-radius: 12px; }
+.upgrade-name { -fx-text-fill: #fff0c9; -fx-font-weight: bold; -fx-font-size: 13px; }
+.buy-button { -fx-background-color: linear-gradient(to right,#ffe39a,#e7a944); -fx-text-fill: #173746; -fx-font-weight: bold; -fx-background-radius: 8px; -fx-cursor: hand; -fx-padding: 8px; }
+.buy-button:disabled { -fx-opacity: .42; }
+.rebirth-button { -fx-background-color: linear-gradient(to right,#9455d7,#df82c0); -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 9px; -fx-padding: 11px; }
+.message-banner { -fx-text-fill: #fff0c5; -fx-font-size: 12px; -fx-padding: 10px 16px; -fx-background-color: rgba(1,27,48,.76); -fx-background-radius: 12px; }
+.progress-bar { -fx-accent: #f4c65e; }
+.progress-bar > .track { -fx-background-color: #164d61; -fx-background-radius: 8px; }
+.progress-bar > .bar { -fx-background-radius: 8px; }
+.tab-pane .tab-header-area .tab-header-background { -fx-background-color: transparent; }
+.tab-pane .tab { -fx-background-color: rgba(8,55,76,.94); -fx-background-radius: 8px 8px 0 0; }
+.tab-pane .tab .tab-label { -fx-text-fill: #d7f1ef; -fx-font-weight: bold; }
+.tab-pane .tab:selected { -fx-background-color: #14758a; }
+.tab-content-area { -fx-background-color: transparent; }
+.clean-scroll, .clean-scroll > .viewport { -fx-background-color: transparent; }
+.clean-scroll > .scroll-bar:vertical { -fx-background-color: transparent; }
+.event-title { -fx-text-fill: #ffe7a1; -fx-font-size: 20px; -fx-font-weight: bold; }
+.achievement-item { -fx-text-fill: #b9d8df; -fx-background-color: rgba(15,67,85,.75); -fx-padding: 10px; -fx-background-radius: 8px; }
+.achievement-unlocked { -fx-text-fill: #ffe38b; -fx-font-weight: bold; }
+.float-text { -fx-text-fill: #fff0a3; -fx-font-size: 19px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian,#ffcb57,12,.5,0,0); }
+.world-thumb { -fx-effect: dropshadow(gaussian,rgba(0,0,0,.5),8,.2,0,2); }
+.separator *.line { -fx-border-color: rgba(137,219,228,.25); }
+.event-tsunami { -fx-background-color: rgba(75,35,22,.38); }
+.event-ruby { -fx-background-color: rgba(91,18,48,.36); }
+.event-emerald { -fx-background-color: rgba(13,78,54,.38); }
+.event-diamond { -fx-background-color: rgba(22,66,112,.42); }
