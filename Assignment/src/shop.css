@@ -1,0 +1,22 @@
+.shop-button {
+    -fx-background-color: #000000, #555555, #aaaaaa, #7f7f7f;
+    -fx-background-insets: 0, 2, 2 5 5 2, 5;
+    -fx-background-radius: 0;
+    -fx-text-fill: white;
+    -fx-font-family: "Minecraft";
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 10;
+    -fx-cursor: hand;
+    -fx-effect: null;
+	
+}
+
+.shop-button:hover {
+    -fx-background-color: #ffffff, #5a6196, #bdc6ff, #7e88bf;
+    -fx-text-fill: #ffffa0;
+}
+
+.shop-button:pressed {
+    -fx-background-color: #000000, #aaaaaa, #555555, #6f6f6f;
+}
