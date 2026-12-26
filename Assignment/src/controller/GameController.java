@@ -22,6 +22,7 @@ import application.Upgrades;
 public class GameController {
 	@FXML private VBox shopBox; // where all the upgrades reside
 	@FXML private VBox tabBox; // small buttons beside the shop box for switching to other GUIs
+	@FXML private Button shellButton;
 	@FXML private Label shellLabel;
 	@FXML private Label goldenShellLabel;
 	@FXML private Label goldenChanceLabel;
@@ -96,6 +97,7 @@ public class GameController {
 	@FXML
 	private void onShellClick() {
 		// updates the score based on current shellsPerClick
+		Animations.pop(shellButton);
 		GameState.wallet.merge(Currency.SHELL, GameState.shellsPerClick, (a, b) -> a + b);
 		
 		// Check for golden shell
