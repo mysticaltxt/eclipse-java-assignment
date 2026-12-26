@@ -7,6 +7,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
@@ -34,6 +35,8 @@ public class GameController {
 		// spawns buttons for upgrades
 		for (Upgrades u : GameState.upgrades) {
             Button button = new Button(buttonText(u));
+            Tooltip tooltip = new Tooltip(u.getDesc());
+            button.setTooltip(tooltip);
             button.setMaxWidth(Double.MAX_VALUE); // fill the shop width
             button.setWrapText(true);
             button.setOnAction(e -> {
