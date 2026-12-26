@@ -29,12 +29,14 @@ public abstract class Upgrades {
 		this.power = power;
 	}
 	
-	public abstract long clickBonus();
-	public abstract long currencyPerSecond();
+	public long getCost() {
+		return (long) (baseCost * (1 + Multipliers.upgradeCost  * getLevel()));
+	}
+	
+	public abstract void apply();
 	
 	public String getName() { 
 		return name; 
-	
 	}
 	
     public String getDesc() { 

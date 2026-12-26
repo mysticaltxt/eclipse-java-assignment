@@ -12,12 +12,7 @@ public class ClickUpgrade extends Upgrades {
     }
 
     @Override
-    public long clickBonus() { 
-    	return (long) getPower() * getLevel(); 
-    }
-
-    @Override
-    public long currencyPerSecond() { 
-    	return 0; 
+    public void apply() { 
+    	GameState.shellsPerClick += getPower(); 
     }
 }
