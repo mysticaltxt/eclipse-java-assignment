@@ -1,14 +1,15 @@
 .shop-button {
     -fx-background-color: #000000, #555555, #aaaaaa, #7f7f7f;
     -fx-background-insets: 0, 2, 2 5 5 2, 5;
-    -fx-background-radius: 0;
+    -fx-background-radius: 3	;
     -fx-text-fill: white;
     -fx-font-family: "Minecraft";
-    -fx-font-size: 15px;
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
     -fx-padding: 10;
     -fx-cursor: hand;
     -fx-effect: null;
+	-fx-alignment: CENTER_LEFT;
 	
 }
 
