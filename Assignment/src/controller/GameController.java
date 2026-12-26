@@ -7,7 +7,9 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.util.Duration;
 
 import java.io.IOException;
@@ -34,8 +36,18 @@ public class GameController {
 		// spawns buttons for upgrades
 		for (Upgrades u : GameState.upgrades) {
             Button button = new Button(buttonText(u));
+            Tooltip tooltip = new Tooltip(u.getDesc());
+            
+            String css = getClass().getResource("/shop.css").toExternalForm();
+            shopBox.getStylesheets().add(css);
+            // tabBox.getStylesheets().add(css);
+            Font.loadFont(getClass().getResourceAsStream("/fonts/Minecraft.ttf"), 10);
+            
+            button.setTooltip(tooltip);
             button.setMaxWidth(Double.MAX_VALUE); // fill the shop width
             button.setWrapText(true);
+            button.getStyleClass().add("shop-button");
+            
             button.setOnAction(e -> {
                 buy(u);
                 button.setText(buttonText(u));

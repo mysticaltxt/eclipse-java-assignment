@@ -8,18 +8,19 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="600.0" prefWidth="1000.0" style="-fx-background-image: url('/images/beach_background.png'); -fx-background-size: cover;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GameController">
+<AnchorPane prefHeight="600.0" prefWidth="1000.0" style="-fx-background-image: url('images/beach_background.png'); -fx-background-position: 30% 80%; -fx-background-size: cover;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GameController">
    <children>
       <VBox fx:id="shopBox" alignment="TOP_CENTER" layoutX="700.0" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="300.0" spacing="10.0" style="-fx-background-color: #C0C0C0; -fx-padding: 40;">
          <padding>
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
          </padding></VBox>
-      <Button layoutX="258.0" layoutY="243.0" mnemonicParsing="false" onAction="#onShellClick" prefHeight="75.0" prefWidth="180.0" style="-fx-background-color: transparent;">
+      <Button layoutX="288.0" layoutY="246.0" mnemonicParsing="false" onAction="#onShellClick" prefHeight="258.0" prefWidth="272.0" style="-fx-background-color: transparent;">
          <graphic>
-            <ImageView fitHeight="150.0" fitWidth="200.0" onMouseClicked="#onShellClick" pickOnBounds="true" preserveRatio="true" style="-fx-image: url('/images/shell.png'); -fx-fit-width: 150; -fx-fit-height: 150;">
+            <ImageView fitHeight="260.0" fitWidth="252.0" onMouseClicked="#onShellClick" pickOnBounds="true" preserveRatio="true" style="-fx-image: url('/images/shell.png'); -fx-fit-width: 200; -fx-fit-height: 200;">
                <image>
                   <Image url="@images/shell.png" />
-               </image></ImageView>
+               </image>
+            </ImageView>
          </graphic>
       </Button>
       <VBox layoutX="25.0" layoutY="390.0" prefHeight="158.0" prefWidth="162.0" spacing="5" style="-fx-background-color: rgba(0,0,0,0.6);              -fx-padding: 15;              -fx-background-radius: 12;">
