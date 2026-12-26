@@ -20,8 +20,7 @@ import application.SwitchScene;
 import application.Upgrades;
 
 public class GameController {
-	@FXML private VBox shopBox; // where all the upgrades reside
-	@FXML private VBox tabBox; // small buttons beside the shop box for switching to other GUIs
+	@FXML private VBox shopBox;
 	@FXML private Label shellLabel;
 	@FXML private Label goldenShellLabel;
 	@FXML private Label goldenChanceLabel;
@@ -34,46 +33,32 @@ public class GameController {
 	
 	@FXML
 	private void initialize() {
-		String css = getClass().getResource("/shop.css").toExternalForm();
-        shopBox.getStylesheets().add(css);
-        tabBox.getStylesheets().add(css);
-        Font.loadFont(getClass().getResourceAsStream("/fonts/Minecraft.ttf"), 10);
-        
-        // creates upgrade tabs for each currency type
-        for (Currency c : Currency.values()) {
-            Button tab = new Button(c.toString());
-            tab.setMaxWidth(Double.MAX_VALUE);
-            tab.getStyleClass().add("shop-button");
-            tab.setOnAction(e -> showShop(c));
-            tabBox.getChildren().add(tab);
+		// spawns buttons for upgrades
+		for (Upgrades u : GameState.upgrades) {
+            Button button = new Button(buttonText(u));
+            Tooltip tooltip = new Tooltip(u.getDesc());
+            
+            String css = getClass().getResource("/shop.css").toExternalForm();
+            shopBox.getStylesheets().add(css);
+            // tabBox.getStylesheets().add(css);
+            Font.loadFont(getClass().getResourceAsStream("/fonts/Minecraft.ttf"), 10);
+            
+            button.setTooltip(tooltip);
+            button.setMaxWidth(Double.MAX_VALUE); // fill the shop width
+            button.setWrapText(true);
+            button.getStyleClass().add("shop-button");
+            
+            button.setOnAction(e -> {
+                buy(u);
+                button.setText(buttonText(u));
+            });
+            shopBox.getChildren().add(button);
         }
-        
-        showShop(Currency.SHELL);
-        updateScore();
-        startIncome();
-	}
-	
-	// this is to group upgrades with their production type
-	private void showShop(Currency currency) {
-	    shopBox.getChildren().clear(); // prevents buttons getting generated twice
+		
+	    // spawns labels
+	    updateScore();
 	    
-	    for (Upgrades u : GameState.upgrades) {
-	        if (u.getCostType() != currency) {
-	            continue; 
-	        }
-	        
-	        Button button = new Button(buttonText(u));
-	        Tooltip tooltip = new Tooltip(u.getDesc());
-	        button.setTooltip(tooltip);
-	        button.setMaxWidth(Double.MAX_VALUE);
-	        button.setWrapText(true);
-	        button.getStyleClass().add("shop-button");
-	        button.setOnAction(e -> {
-	            buy(u);
-	            button.setText(buttonText(u));
-	        });
-	        shopBox.getChildren().add(button);
-	    }
+	    startIncome();
 	}
 	
 	// buy function for upgrades
