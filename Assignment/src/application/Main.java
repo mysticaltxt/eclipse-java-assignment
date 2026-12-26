@@ -26,6 +26,7 @@ public class Main extends Application {
 			primaryStage.setTitle("Shellbound");
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("/Main.fxml"));
 		    primaryStage.setScene(new Scene(loader.load()));
+		    primaryStage.setResizable(false);
 			primaryStage.show();
 			
 		} 

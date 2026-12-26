@@ -1,48 +1,78 @@
 package controller;
 
 import application.GoldenShell;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
+import javafx.util.Duration;
+
+import java.io.IOException;
+
 import application.Currency;
 import application.GameState;
+import application.SwitchScene;
+import application.Upgrades;
 
 public class GameController {
-	@FXML private Label scoreLabel;
+	@FXML private VBox shopBox;
+	@FXML private Label shellLabel;
 	@FXML private Label goldenShellLabel;
 	@FXML private Label goldenChanceLabel;
 	@FXML private Label goldenMessageLabel;
+	@FXML private Label fishLabel;
+	@FXML private Label planksLabel;
+	@FXML private Label coins;
+	private SwitchScene switcher = new SwitchScene();
+	private static Timeline timeline;
 	
 	@FXML
 	private void initialize() {
-		 // current shell balance
-	    long shells = GameState.wallet.getOrDefault(Currency.SHELL, 0L);
-
-	    // display shell balance
-	    scoreLabel.setText("Shells: " + shells);
-
-	    // display golden shell 
-	    updateGoldenShellDisplay();
+		// spawns buttons for upgrades
+		for (Upgrades u : GameState.upgrades) {
+            Button button = new Button(buttonText(u));
+            button.setMaxWidth(Double.MAX_VALUE); // fill the shop width
+            button.setWrapText(true);
+            button.setOnAction(e -> {
+                buy(u);
+                button.setText(buttonText(u));
+            });
+            shopBox.getChildren().add(button);
+        }
+		
+	    // spawns labels
+	    updateScore();
+	    startIncome();
 	}
+	
+	// buy function for upgrades
+    private void buy(Upgrades u) {
+        long balance = GameState.wallet.getOrDefault(u.getCostType(), 0L);
+        if (balance >= u.getCost()) {
+            GameState.wallet.put(u.getCostType(), balance - u.getCost());
+            u.levelUp();
+            u.apply();
+            updateScore();
+        }
+    }
+	
+	// texts for buttons
+    private String buttonText(Upgrades u) {
+        return u.getName() + " (Lv " + u.getLevel() + ")\n"
+                + u.getCost() + " " + u.getCostType();
+    }
 	
 	@FXML
 	private void onShellClick() {
 		// updates the score based on current shellsPerClick
 		GameState.wallet.merge(Currency.SHELL, GameState.shellsPerClick, (a, b) -> a + b);
-		scoreLabel.setText("Shells: " + GameState.wallet.getOrDefault(Currency.SHELL, 0L));
 		
 		// Check for golden shell
 		checkGoldenShell();
-	}
-
-	// update golden shell information
-	private void updateGoldenShellDisplay() {
-
-	    goldenShellLabel.setText(
-	            "Golden Shells: " + GoldenShell.getBalance());
-
-	    goldenChanceLabel.setText(
-	            "Golden Shell Chance: "
-	            + GoldenShell.getChancePercent() + "%");
+		updateScore();
 	}
 	
 	// check golden shell reward
@@ -57,7 +87,43 @@ public class GameController {
 
 	        goldenMessageLabel.setText("");
 	    }
-
-	    updateGoldenShellDisplay();
 	}
+	
+	// updates all labels
+	private void updateScore() {
+        shellLabel.setText("Shells: " + GameState.wallet.getOrDefault(Currency.SHELL, 0L));
+        fishLabel.setText("Fish: " + GameState.wallet.getOrDefault(Currency.FISH, 0L));
+        planksLabel.setText("Wood: " + GameState.wallet.getOrDefault(Currency.PLANKS, 0L));
+        goldenChanceLabel.setText(
+	            "Golden Chance: " + GoldenShell.getChancePercent() + "%");
+	    goldenShellLabel.setText(
+	            "Golden Shells: " + GoldenShell.getBalance());
+	    
+    }
+	
+	// start earning passive income
+    private void startIncome() {
+    	if (timeline != null) {
+    		timeline.stop();
+    	}
+    	
+        timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
+            GameState.income.forEach((c, amount) ->
+                    GameState.wallet.merge(c, amount, (a, b) -> a + b));
+            updateScore();
+        }));
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+    }
+    
+    // switches UIs 
+    @FXML
+    private void onUpgradeClick(ActionEvent event) throws IOException {
+        switcher.switchtoSceneUpgrade(event);
+    }
+
+    @FXML
+    private void onProductionClick(ActionEvent event) throws IOException {
+        switcher.switchtoSceneProduction(event);
+    }
 }
