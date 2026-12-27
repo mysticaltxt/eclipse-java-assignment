@@ -8,7 +8,7 @@ public class RebirthUpgrade extends Upgrades {
 
     @Override
     public void apply() {
-        double multiplier = getLevel() * 1.5;
+        double multiplier = getLevel() * Constants.rebirthMultiplier;
         for (Currency c : Currency.values()) {
             long income = GameState.income.getOrDefault(c, 0L);
             GameState.income.put(c, (long) (income * multiplier));
