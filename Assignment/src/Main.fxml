@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane onMouseClicked="#onRebirthClick" prefHeight="600.0" prefWidth="1000.0" style="-fx-background-image: url('images/beach_background.png'); -fx-background-position: 0% 40%; -fx-background-size: cover;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GameController">
+<AnchorPane prefHeight="600.0" prefWidth="1000.0" style="-fx-background-image: url('images/beach_background.png'); -fx-background-position: 0% 40%; -fx-background-size: cover;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GameController">
    <children>
       <VBox fx:id="tabBox" layoutX="650.0" layoutY="109.0" prefHeight="0.0" prefWidth="100.0" spacing="10.0" AnchorPane.rightAnchor="250.0" AnchorPane.topAnchor="109.0" />
 
