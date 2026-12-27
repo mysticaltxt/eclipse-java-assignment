@@ -45,8 +45,6 @@ public class Rebirth {
             if (!(u instanceof RebirthUpgrade)) {
                 u.resetLevel();
             }
-
-            u.resetLevel();
         }
 
         // reset luck

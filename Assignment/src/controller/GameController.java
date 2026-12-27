@@ -250,6 +250,7 @@ public class GameController {
 	            "Golden Chance: " + GoldenShell.getChancePercent() + "%");
 	    goldenShellLabel.setText(
 	            "Golden Shells: " + GoldenShell.getBalance());
+	    coins.setText("Coins: " + GameState.wallet.getOrDefault(Currency.COINS, 0L));
 	    
     }
 	
@@ -300,7 +301,6 @@ public class GameController {
             updateEventDisplay();
         }));
         barTimeline.setCycleCount(steps);
-        barTimeline.setOnFinished(e -> eventBar.setVisible(false));
         barTimeline.play();
     }
     
