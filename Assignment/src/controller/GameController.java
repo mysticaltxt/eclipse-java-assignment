@@ -5,6 +5,7 @@ import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
@@ -179,6 +180,9 @@ public class GameController {
     	
         // Attempt to perform rebirth
         if (Rebirth.tryRebirth()) {
+        	if (GameState.rebirth_count == 1) {
+        	    showFirstRebirthPopup();
+        	}
             // Display successful rebirth message
             rebirthMessageLabel.setText("REBIRTH SUCCESSFUL!");
             
@@ -258,6 +262,16 @@ public class GameController {
         barTimeline.setCycleCount(steps);
         barTimeline.setOnFinished(e -> eventBar.setVisible(false));
         barTimeline.play();
+    }
+    
+    private void showFirstRebirthPopup() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("A New Tide");
+        alert.setHeaderText("You escaped... but something happened...");
+        alert.setContentText("You offered your offerings to Helios and gained his approval \n"
+                + "But... you have yet to please Poseidon...\n"
+        		+ "Let's do this again.");
+        alert.show();
     }
     
 }
