@@ -17,6 +17,7 @@ import javafx.util.Duration;
 // application imports
 import application.GoldenShell;
 import application.Rebirth;
+import application.RebirthUpgrade;
 import application.GameEvent;
 import application.Constants;
 import application.Currency;
@@ -266,10 +267,18 @@ public class GameController {
     	if (timeline != null) {
     		timeline.stop();
     	}
+    	// fetches global multiplier from rebirth upgrades
+    	double bonus = 1;
+    	for (Upgrades u : GameState.upgrades) {
+    	    if (u instanceof RebirthUpgrade) {
+    	        bonus += u.getLevel() * Constants.rebirthMultiplier;
+    	    }
+    	}
+    	final double multiplier = bonus;
     	
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
             GameState.income.forEach((c, amount) ->
-                    GameState.wallet.merge(c, amount, (a, b) -> a + b));
+                    GameState.wallet.merge(c, (long) (amount * multiplier), (a, b) -> a + b));
             updateScore();
         }));
         timeline.setCycleCount(Timeline.INDEFINITE);
