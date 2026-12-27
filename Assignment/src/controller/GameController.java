@@ -268,7 +268,7 @@ public class GameController {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("A New Tide");
         alert.setHeaderText("You escaped... but something happened...");
-        alert.setContentText("You offered your offerings to Helios and gained his approval \n"
+        alert.setContentText("You offered your offerings to Helios and gained his approval, you may leave \n"
                 + "But... you have yet to please Poseidon...\n"
         		+ "Let's do this again.");
         alert.show();
