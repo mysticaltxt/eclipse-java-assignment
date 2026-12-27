@@ -1,26 +1,25 @@
 package controller;
 
-import java.io.IOException;
-
-import application.Currency;
-import application.GameState;
 import application.GoldenShell;
-import application.Rebirth;
-import application.SaveManager;
-import application.SwitchScene;
-import application.Upgrades;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.util.Duration;
+
+import java.io.IOException;
+
+import application.Rebirth;
+import application.GameEvent;
+import application.Currency;
+import application.GameState;
+import application.SwitchScene;
+import application.Upgrades;
 
 public class GameController {
 	@FXML private VBox shopBox; // where all the upgrades reside
@@ -33,9 +32,11 @@ public class GameController {
 	@FXML private Label fishLabel;
 	@FXML private Label planksLabel;
 	@FXML private Label coins;
-	
+	@FXML private Button eventButton;
+	@FXML private Label eventMessageLabel;
 	@FXML private Button rebirthButton;
-	
+	@FXML private Label rebirthLabel;
+	@FXML private Label rebirthMessageLabel;
 	private SwitchScene switcher = new SwitchScene();
 	private static Timeline timeline;
 	
@@ -54,6 +55,9 @@ public class GameController {
             tab.setOnAction(e -> showShop(c));
             tabBox.getChildren().add(tab);
         }
+        
+     // Display the player's rebirth count when the game starts
+        rebirthLabel.setText("Rebirths: " + GameState.rebirth_count);
         
         showShop(Currency.SHELL);
         updateScore();
@@ -77,7 +81,7 @@ public class GameController {
 	        button.getStyleClass().add("shop-button");
 	        button.setOnAction(e -> {
 	            buy(u);
-	            button.setText(buttonText(u));
+	            showShop(u.getCostType());
 	        });
 	        shopBox.getChildren().add(button);
 	    }
@@ -85,9 +89,20 @@ public class GameController {
 	
 	// buy function for upgrades
     private void buy(Upgrades u) {
+
         long balance = GameState.wallet.getOrDefault(u.getCostType(), 0L);
-        if (balance >= u.getCost()) {
+        long secondBalance = 0;
+
+        if (u.getSecondCostType() != null) {
+            secondBalance = GameState.wallet.getOrDefault(u.getSecondCostType(), 0L);
+        }
+        // Check both currencies
+        if (balance >= u.getCost() && (u.getSecondCostType() == null || secondBalance >= u.getSecondCost())) {
             GameState.wallet.put(u.getCostType(), balance - u.getCost());
+            // Deduct second currency if required
+            if (u.getSecondCostType() != null) {
+                GameState.wallet.put(u.getSecondCostType(), secondBalance - u.getSecondCost());
+            }
             u.levelUp();
             u.apply();
             updateScore();
@@ -96,32 +111,71 @@ public class GameController {
 	
 	// texts for buttons
     private String buttonText(Upgrades u) {
-        return u.getName() + " (Lv " + u.getLevel() + ")\n"
-                + u.getCost() + " " + u.getCostType();
+        String text = u.getName() + " (Lv " + u.getLevel() + ")\n" + u.getCost() + " " + u.getCostType();
+
+        if (u.getSecondCostType() != null) {
+            text += " + " + u.getSecondCost() + " " + u.getSecondCostType();
+        }
+        return text;
     }
 	
 	@FXML
 	private void onShellClick() {
 		// updates the score based on current shellsPerClick
 		Animations.pop(shellButton);
-		GameState.wallet.merge(Currency.SHELL, GameState.shellsPerClick, (a, b) -> a + b);
+	    long clickAmount = GameState.shellsPerClick * GameEvent.getMultiplier();
+		GameState.wallet.merge(Currency.SHELL, clickAmount, (a, b) -> a + b);
 		
 		// Check for golden shell
 		checkGoldenShell();
 		updateScore();
 	}
 	
+	@FXML
+	private void onEventClick() {
+
+	    if (GameEvent.isActive()) {
+	        eventMessageLabel.setText("Event is already active!");
+	        return;
+	    }
+
+	    if (GameEvent.activate()) {
+	        eventMessageLabel.setText("2X Click Event Activated! 30 seconds!");
+	        
+	    } else {
+	        eventMessageLabel.setText("Not enough Golden Shells! Need 5.");
+	    }
+	    updateScore();
+	}
+	
+    @FXML
+    private void onRebirthClick() {
+        // Attempt to perform rebirth
+        if (Rebirth.tryRebirth()) {
+            // Display successful rebirth message
+            rebirthMessageLabel.setText("REBIRTH SUCCESSFUL!");
+            
+        } else {
+            // Display insufficient currency message
+            rebirthMessageLabel.setText("Need 100,000 Shells, 10,000 Fish and 1,000 Planks!");
+        }
+        
+        // Update the rebirth count
+        rebirthLabel.setText(
+            "Rebirths: " + GameState.rebirth_count
+        );
+        updateScore();
+        showShop(Currency.SHELL);
+        updateEventDisplay();
+    }
+	
 	// check golden shell reward
 	private void checkGoldenShell() {
-
 	    if (GoldenShell.tryDrop()) {
-
-	        goldenMessageLabel.setText(
-	                "+1 Golden Shell!");
+	    	goldenMessageLabel.setText("+1 Golden Shell!");
 
 	    } else {
-
-	        goldenMessageLabel.setText("");
+	    	goldenMessageLabel.setText("");
 	    }
 	}
 	
@@ -135,72 +189,16 @@ public class GameController {
 	    goldenShellLabel.setText(
 	            "Golden Shells: " + GoldenShell.getBalance());
 	    
-	 // display coins and click power
-	    coins.setText("Coins: " + Rebirth.balance(Currency.COINS)
-	            + "\nShells per click: " + GameState.shellsPerClick);
-
-	    // update rebirth button
-	    updateRebirthButton();
-	    
     }
 	
-	// update rebirth button 
-	private void updateRebirthButton() {
-
-	    rebirthButton.setText(
-	        "Rebirth (Lv " + GameState.rebirth_count + ")\n"
-	        + Rebirth.SHELL_COST + " SHELL\n"
-	        + Rebirth.FISH_COST + " FISH\n"
-	        + Rebirth.WOOD_COST + " WOOD\n"
-	        + "Reward: +" + Rebirth.reward() + " COINS\n"
-	        + "Next: " + Rebirth.nextClickPower() + " SHELL/click"
-	    );
-
-	    rebirthButton.setDisable(!Rebirth.canRebirth());
-	}
-	
-	// rebirth
-	@FXML
-	private void onRebirth() {
-
-	    // check rebirth requirements
-	    if (!Rebirth.canRebirth()) {
-	        return;
-	    }
-
-	    // confirm rebirth
-	    Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-	    confirm.initOwner(rebirthButton.getScene().getWindow());
-	    confirm.setTitle("Confirm Rebirth");
-	    confirm.setHeaderText("Are you sure you want to rebirth?");
-	    confirm.setContentText(
-	        "All resources, Luck, upgrades and passive income will reset.\n"
-	        + "Your existing Coins will be kept.\n\n"
-	        + "Rewards:\n"
-	        + "+" + Rebirth.reward() + " Coins\n"
-	        + Rebirth.nextClickPower() + " Shells per click"
-	    );
-
-	    // cancel rebirth
-	    if (confirm.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
-	        return;
-	    }
-
-	    // reset game
-	    if (Rebirth.tryRebirth()) {
-	        goldenMessageLabel.setText("");
-	        showShop(Currency.SHELL);
-	        updateScore();
-
-	        // auto save
-	        try {
-	            SaveManager.save();
-	        } catch (IOException e) {
-	            new Alert(Alert.AlertType.ERROR, "Failed to save game.").showAndWait();
-	        }
+	private void updateEventDisplay() {
+	    if (GameEvent.isActive()) {
+	    	eventMessageLabel.setText("2X CLICK EVENT: " + GameEvent.getRemainingTime() + "s");
+	    	
+	    } else {
+	    	eventMessageLabel.setText("2X Click Event (30 seconds)");
 	    }
 	}
-	
 	// start earning passive income
     private void startIncome() {
     	if (timeline != null) {
@@ -211,6 +209,7 @@ public class GameController {
             GameState.income.forEach((c, amount) ->
                     GameState.wallet.merge(c, amount, (a, b) -> a + b));
             updateScore();
+            updateEventDisplay();
         }));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();

@@ -29,10 +29,19 @@ public abstract class Upgrades {
 		this.power = power;
 	}
 	
+	// First currency cost
 	public long getCost() {
-		return (long) (baseCost * (1 + Multipliers.upgradeCost  * getLevel()));
+		return (long) (baseCost * (1 + Multipliers.upgradeCost  * level));
 	}
 	
+	// Second currency cost
+    public long getSecondCost() {
+        if (secondCostType == null) {
+            return 0;
+        }
+        return (long) (secondBaseCost * (1 + Multipliers.upgradeCost * level));
+    }
+    
 	public abstract void apply();
 	
 	public String getName() { 
@@ -49,6 +58,11 @@ public abstract class Upgrades {
     
     public Currency getCostType() { 
     	return costType; 
+    }
+    
+    // second cost type
+    public Currency getSecondCostType() {
+        return secondCostType;
     }
     
     public long getPower() { 
@@ -71,6 +85,5 @@ public abstract class Upgrades {
     public void restoreLevel(long savedLevel) {
         this.level = savedLevel;
     }
-    
 }
 

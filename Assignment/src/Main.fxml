@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
@@ -11,18 +10,19 @@
 
 <AnchorPane prefHeight="600.0" prefWidth="1000.0" style="-fx-background-image: url('images/beach_background.png'); -fx-background-position: 0% 40%; -fx-background-size: cover;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GameController">
    <children>
-      <VBox fx:id="tabBox" AnchorPane.rightAnchor="250.0" AnchorPane.topAnchor="100.0" prefWidth="100.0" style="-fx-background-color: #000000;" />
+      <VBox fx:id="tabBox" prefWidth="100.0" style="-fx-background-color: #000000;" AnchorPane.rightAnchor="250.0" AnchorPane.topAnchor="100.0" />
 
-<VBox AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" prefWidth="250.0" spacing="10.0" stylesheets="@shop.css" style="-fx-background-color: #000000, #555555, #ffffff, #c6c6c6; -fx-background-insets: 0, 2, 2 5 5 2, 5; -fx-padding: 12; -fx-background-radius: 3;">
+<VBox prefWidth="250.0" spacing="10.0" style="-fx-background-color: #000000, #555555, #ffffff, #c6c6c6; -fx-background-insets: 0, 2, 2 5 5 2, 5; -fx-padding: 12; -fx-background-radius: 3;" stylesheets="@shop.css" AnchorPane.bottomAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minHeight="0.0" VBox.vgrow="ALWAYS">
       <content>
          <VBox fx:id="shopBox" alignment="TOP_CENTER" spacing="10.0" />
       </content>
    </ScrollPane>
-   <Label fx:id="coins" text="Coins: 0" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
-   <Button fx:id="rebirthButton" text="Rebirth" onAction="#onRebirth" styleClass="shop-button" maxWidth="Infinity" minHeight="155.0" wrapText="true" disable="true" />
+   <Label fx:id="coins" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Coins: 0" />
+         <Label fx:id="rebirthLabel" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Rebirths: 0" />
+   <Button fx:id="rebirthButton" disable="true" maxWidth="Infinity" minHeight="155.0" onAction="#onRebirthClick" styleClass="shop-button" text="Rebirth" wrapText="true" />
 </VBox>
-      <Button fx:id="shellButton" layoutX="254.0" layoutY="161.0" mnemonicParsing="false" onAction="#onShellClick" prefHeight="258.0" prefWidth="272.0" style="-fx-background-color: transparent;">
+      <Button fx:id="shellButton" layoutX="252.0" layoutY="152.0" mnemonicParsing="false" onAction="#onShellClick" prefHeight="258.0" prefWidth="272.0" style="-fx-background-color: transparent;">
          <graphic>
             <ImageView fitHeight="260.0" fitWidth="252.0" onMouseClicked="#onShellClick" pickOnBounds="true" preserveRatio="true" style="-fx-image: url('/images/shell.png'); -fx-fit-width: 200; -fx-fit-height: 200;">
                <image>
