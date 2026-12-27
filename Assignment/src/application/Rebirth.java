@@ -61,6 +61,9 @@ public class Rebirth {
         GameState.wallet.put(Currency.COINS, coins);
         GameState.shellsPerClick = nextClickPower();
         GameState.rebirth_count++;
+        
+        // reset event
+        GameEvent.resetEvent();
 
         return true;
     }
