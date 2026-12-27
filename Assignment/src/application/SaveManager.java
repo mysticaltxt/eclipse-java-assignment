@@ -6,7 +6,7 @@ import java.util.Properties;
 
 public class SaveManager {
 
-    // save file location
+    // save file location, save defaults to C:/user
     private static final Path FILE = Path.of(
             System.getProperty("user.home"),
             "Shellbound",

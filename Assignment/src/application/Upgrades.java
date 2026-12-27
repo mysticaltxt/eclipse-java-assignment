@@ -7,7 +7,7 @@ public abstract class Upgrades {
 	private long secondBaseCost;
 	private Currency costType; // what type of currency to buy this upgrade\
 	private Currency secondCostType;
-	private double power; // strength of upgrade
+	private long power; // strength of upgrade
 	private long level = 0; // current level of upgrade
 	
 	public Upgrades(String name, String desc, long baseCost, Currency costType, long power) {
@@ -31,7 +31,7 @@ public abstract class Upgrades {
 	
 	// First currency cost
 	public long getCost() {
-		return (long) (baseCost * (1 + Multipliers.upgradeCost  * level));
+		return (long) (baseCost * (1 + Constants.upgradeCost  * level));
 	}
 	
 	// Second currency cost
@@ -39,7 +39,7 @@ public abstract class Upgrades {
         if (secondCostType == null) {
             return 0;
         }
-        return (long) (secondBaseCost * (1 + Multipliers.upgradeCost * level));
+        return (long) (secondBaseCost * (1 + Constants.upgradeCost * level));
     }
     
 	public abstract void apply();

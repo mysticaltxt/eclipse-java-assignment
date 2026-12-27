@@ -1,18 +1,14 @@
 package application;
 
 public class LuckUpgrade extends Upgrades{
-	private double luck;
 	
-	public LuckUpgrade(String name, String desc, long baseCost, Currency costType, long power,
-						double luck) {
+	public LuckUpgrade(String name, String desc, long baseCost, Currency costType, long power) {
 		super(name, desc, baseCost, costType, power);
-		this.luck = luck;
 	}
 	
 	public LuckUpgrade(String name, String desc, long baseCost, Currency costType, long power, 
-			long secondBaseCost, Currency secondCostType, double luck) {
+			long secondBaseCost, Currency secondCostType) {
     	super(name, desc, baseCost, costType, power, secondBaseCost, secondCostType);
-    	this.luck = luck;
     }
 	
 	@Override

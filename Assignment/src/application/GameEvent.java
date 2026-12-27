@@ -5,9 +5,6 @@ import javafx.animation.Timeline;
 import javafx.util.Duration;
 
 public class GameEvent {
-
-    private static final long EVENT_COST = 100;
-    private static final int EVENT_DURATION = 30;
     private static boolean active = false;
     private static Timeline eventTimer;
 
@@ -21,16 +18,16 @@ public class GameEvent {
         }
 
         // Check if player can afford it
-        if (balance < EVENT_COST) {
+        if (balance < Constants.eventCost) {
             return false;
         }
 
         // Deduct golden shells
-        GameState.wallet.put(Currency.GOLDEN_SHELL, balance - EVENT_COST);
+        GameState.wallet.put(Currency.GOLDEN_SHELL, balance - Constants.eventCost);
         active = true;
 
         // Start 30-second timer
-        eventTimer = new Timeline(new KeyFrame(Duration.seconds(EVENT_DURATION), e -> {
+        eventTimer = new Timeline(new KeyFrame(Duration.seconds(Constants.eventDuration), e -> {
         active = false;
             })
         );
@@ -58,7 +55,7 @@ public class GameEvent {
             return 0;
         }
         return (int) Math.ceil(
-            (EVENT_DURATION * 1000 - eventTimer.getCurrentTime().toMillis()) / 1000.0
+            (Constants.eventDuration * 1000 - eventTimer.getCurrentTime().toMillis()) / 1000.0
         );
     }
     

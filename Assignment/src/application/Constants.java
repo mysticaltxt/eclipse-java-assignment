@@ -1,0 +1,8 @@
+package application;
+
+// all constants stored here
+public class Constants {
+	public static double upgradeCost = 0.5; // upgrades cost 1.5x more for each level (additive)
+    public static long eventCost = 20; // 2x  event costs 20 golden shells
+    public static int eventDuration = 30; // in seconds
+}
