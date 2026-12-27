@@ -2,11 +2,6 @@ package application;
 
 public class Rebirth {
 
-    // rebirth requirements
-    public static final long SHELL_COST = 10000L;
-    public static final long FISH_COST = 1000L;
-    public static final long WOOD_COST = 500L;
-
     // get balance
     public static long balance(Currency currency) {
         return GameState.wallet.getOrDefault(currency, 0L);
@@ -14,9 +9,9 @@ public class Rebirth {
 
     // check requirements
     public static boolean canRebirth() {
-        return balance(Currency.SHELL) >= SHELL_COST
-            && balance(Currency.FISH) >= FISH_COST
-            && balance(Currency.PLANKS) >= WOOD_COST;
+        return balance(Currency.SHELL) >= Constants.SHELL_COST
+            && balance(Currency.FISH) >= Constants.FISH_COST
+            && balance(Currency.PLANKS) >= Constants.WOOD_COST;
     }
 
     // calculation coin reward
