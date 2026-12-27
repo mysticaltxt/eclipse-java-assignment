@@ -9,9 +9,9 @@ public class Rebirth {
 
     // check requirements
     public static boolean canRebirth() {
-        return balance(Currency.SHELL) >= Constants.SHELL_COST
-            && balance(Currency.FISH) >= Constants.FISH_COST
-            && balance(Currency.PLANKS) >= Constants.WOOD_COST;
+        return balance(Currency.SHELL) >= Constants.rebirthShellCost
+            && balance(Currency.FISH) >= Constants.rebirthFishCost
+            && balance(Currency.PLANKS) >= Constants.rebirthWoodCost;
     }
 
     // calculation coin reward
