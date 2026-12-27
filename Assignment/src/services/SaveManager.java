@@ -99,7 +99,7 @@ public class SaveManager {
             for (Upgrades u : GameState.upgrades) {
 
                 long level = Long.parseLong(
-                        data.getProperty("level." + u.getName()));
+                        data.getProperty("level." + u.getName(), "0"));
 
                 u.restoreLevel(level);
             }

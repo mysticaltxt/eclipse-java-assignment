@@ -39,6 +39,7 @@ public class GameController {
 	@FXML private Label rebirthMessageLabel;
 	@FXML private ProgressBar eventBar;
 	private static Timeline timeline;
+	private final Button backButton = new Button("Back to Menu");
 	private Timeline barTimeline;
 	PauseTransition wait = new PauseTransition(Duration.seconds(2));
 	
@@ -53,28 +54,49 @@ public class GameController {
         
         // creates upgrade tabs for each currency type
         for (Currency c : Currency.values()) {
-        	Button tab;
-        	if (c.toString() == "GOLDEN_SHELL") {
-        		continue;
-        	}
-        	
-        	else {
-        		tab = new Button(c.toString());
-        	}
-        	
-            tab.setMaxWidth(Double.MAX_VALUE);
-            tab.getStyleClass().add("shop-button");
+
+            if (c == Currency.GOLDEN_SHELL) {
+                continue;
+            }
+
+            Button tab = new Button(c.toString());
+
             tab.setOnAction(e -> showShop(c));
-            tabBox.getChildren().add(tab);
-            Animations.slideOnHover(tab, 70);
+            addTab(tab);
+
+            // Back to menu button
+            if (c == Currency.COINS) {
+                backButton.setMinWidth(0);
+                backButton.setWrapText(true);
+                addTab(backButton);
+            }
         }
         
-     // Display the player's rebirth count when the game starts
+        // Display the player's rebirth count when the game starts
         rebirthLabel.setText("Rebirths: " + GameState.rebirth_count);
         
         showShop(Currency.SHELL);
         updateScore();
         startIncome();
+	}
+	
+	// return to main menu
+	public void setBackToMenu(Runnable goBack) {
+
+	    backButton.setOnAction(e -> {
+
+	        // Stop passive income
+	        if (timeline != null) {
+
+	            timeline.stop();
+	            timeline = null;
+
+	        }
+
+	        // Return to menu
+	        goBack.run();
+
+	    });
 	}
 	
 	// this is to group upgrades with their production type
@@ -135,6 +157,15 @@ public class GameController {
             text += " + " + u.getSecondCost() + " " + u.getSecondCostType();
         }
         return text;
+    }
+    
+    
+    // set button design and animation
+    private void addTab(Button button) {
+        button.setMaxWidth(Double.MAX_VALUE);
+        button.getStyleClass().add("shop-button");
+        tabBox.getChildren().add(button);
+        Animations.slideOnHover(button, 70);
     }
 	
     // ================== on clicks ==================

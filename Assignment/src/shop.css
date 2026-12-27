@@ -35,3 +35,32 @@
 	-fx-background-radius: 10;
 	-fx-padding: 6;
 }
+
+.beach {
+    -fx-background-image: url("images/beach_background.png");
+    -fx-background-size: cover;
+    -fx-background-position: 30% 80%;
+}
+
+#night {
+    -fx-background-image: url("images/beach_background_night.png");
+}
+
+#menu .label {
+    -fx-font-family: "Minecraft";
+    -fx-font-size: 48px;
+    -fx-text-fill: white;
+    -fx-padding: 0 0 25 0;
+    -fx-effect: dropshadow(gaussian, black, 5, 0.8, 3, 3);
+}
+
+#menu .shop-button {
+    -fx-pref-width: 280;
+    -fx-pref-height: 50;
+    -fx-alignment: center;
+    -fx-font-size: 18px;
+}
+
+#reset {
+    -fx-text-fill: #ffaaaa;
+}
