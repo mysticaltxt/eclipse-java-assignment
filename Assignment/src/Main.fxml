@@ -2,15 +2,16 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="600.0" prefWidth="1000.0" style="-fx-background-image: url('images/beach_background.png'); -fx-background-position: 0% 40%; -fx-background-size: cover;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GameController">
+<AnchorPane onMouseClicked="#onRebirthClick" prefHeight="600.0" prefWidth="1000.0" style="-fx-background-image: url('images/beach_background.png'); -fx-background-position: 0% 40%; -fx-background-size: cover;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GameController">
    <children>
-      <VBox fx:id="tabBox" prefWidth="100.0" style="-fx-background-color: #000000;" AnchorPane.rightAnchor="250.0" AnchorPane.topAnchor="100.0" />
+      <VBox fx:id="tabBox" layoutX="650.0" layoutY="109.0" prefHeight="0.0" prefWidth="100.0" spacing="10.0" AnchorPane.rightAnchor="250.0" AnchorPane.topAnchor="109.0" />
 
 <VBox prefWidth="250.0" spacing="10.0" style="-fx-background-color: #000000, #555555, #ffffff, #c6c6c6; -fx-background-insets: 0, 2, 2 5 5 2, 5; -fx-padding: 12; -fx-background-radius: 3;" stylesheets="@shop.css" AnchorPane.bottomAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minHeight="0.0" VBox.vgrow="ALWAYS">
@@ -18,9 +19,12 @@
          <VBox fx:id="shopBox" alignment="TOP_CENTER" spacing="10.0" />
       </content>
    </ScrollPane>
-   <Label fx:id="coins" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Coins: 0" />
-         <Label fx:id="rebirthLabel" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Rebirths: 0" />
-   <Button fx:id="rebirthButton" disable="true" maxWidth="Infinity" minHeight="155.0" onAction="#onRebirthClick" styleClass="shop-button" text="Rebirth" wrapText="true" />
+   <Label fx:id="coins" style="-fx-font-size: 16px; -fx-font-family: Minecraft; -fx-font-weight: bold;" text="Coins: 0" />
+         <Label fx:id="rebirthLabel" style="-fx-font-size: 16px; -fx-font-family: Minecraft; -fx-font-weight: bold;" text="Rebirths: 0" />
+   <Button fx:id="rebirthButton" maxWidth="Infinity" minHeight="155.0" onAction="#onRebirthClick" prefHeight="155.0" prefWidth="190.0" style="-fx-font-family: Minecraft; -fx-alignment: center;" styleClass="shop-button" wrapText="true">
+            <graphic>
+               <Label fx:id="rebirthMessageLabel" style="-fx-font-family: Minecraft;" text="Rebirth" textFill="WHITE" />
+            </graphic></Button>
 </VBox>
       <Button fx:id="shellButton" layoutX="252.0" layoutY="152.0" mnemonicParsing="false" onAction="#onShellClick" prefHeight="258.0" prefWidth="272.0" style="-fx-background-color: transparent;">
          <graphic>
@@ -31,18 +35,22 @@
             </ImageView>
          </graphic>
       </Button>
-      <VBox layoutX="25.0" layoutY="390.0" prefHeight="158.0" prefWidth="162.0" spacing="5" style="-fx-background-color: rgba(0,0,0,0.6);              -fx-padding: 15;              -fx-background-radius: 12;">
+      <VBox layoutX="25.0" layoutY="390.0" prefHeight="171.0" prefWidth="220.0" spacing="5" style="-fx-background-color: #000000, #555555, #ffffff, #c6c6c6; -fx-background-insets: 0, 2, 2 5 5 2, 5; -fx-padding: 12; -fx-background-radius: 3;">
 
-    <Label fx:id="shellLabel" text="Shells: 0" textFill="WHITE" />
+    <Label fx:id="shellLabel" style="-fx-font-family: Minecraft; -fx-font-size: 16; -fx-font-weight: bold;" text="Shells: 0" />
 
-    <Label fx:id="goldenShellLabel" text="Golden Shells: 0" textFill="GOLD" />
+    <Label fx:id="goldenShellLabel" style="-fx-font-family: Minecraft; -fx-font-size: 16; -fx-font-weight: bold;" text="Golden Shells: 0" textFill="WHITE" />
 
-    <Label fx:id="goldenChanceLabel" text="Golden Chance: 1%" textFill="WHITE" />
-
-    <Label fx:id="goldenMessageLabel" text="" textFill="GOLD" />
-    <Label fx:id="fishLabel" text="Fish: 0" textFill="WHITE" />
-         <Label fx:id="planksLabel" text="Planks: 0" textFill="WHITE" />
+    <Label fx:id="goldenChanceLabel" style="-fx-font-family: Minecraft; -fx-font-size: 16; -fx-font-weight: bold;" text="Golden Chance: 1%" />
+    <Label fx:id="fishLabel" style="-fx-font-family: Minecraft; -fx-font-size: 16; -fx-font-weight: bold;" text="Fish: 0" />
+         <Label fx:id="planksLabel" style="-fx-font-family: Minecraft; -fx-font-size: 16; -fx-font-weight: bold;" text="Planks: 0" />
 
 </VBox>
+      <Button layoutX="117.0" layoutY="14.0" mnemonicParsing="false" onMouseClicked="#onEventClick" prefHeight="54.0" prefWidth="591.0" style="-fx-background-color: transparent;">
+         <graphic>
+            <Label fx:id="eventMessageLabel" style="-fx-font-family: Minecraft; -fx-font-size: 14;" text="2X Click Event (30 seconds)" />
+         </graphic>
+      </Button>
+      <ProgressBar fx:id="eventBar" layoutX="117.0" layoutY="52.0" prefHeight="9.0" prefWidth="591.0" progress="0.0" />
    </children>
 </AnchorPane>

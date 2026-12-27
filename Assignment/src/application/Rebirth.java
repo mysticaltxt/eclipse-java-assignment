@@ -47,6 +47,10 @@ public class Rebirth {
 
         // reset upgrade
         for (Upgrades u : GameState.upgrades) {
+            if (!(u instanceof RebirthUpgrade)) {
+                u.resetLevel();
+            }
+
             u.resetLevel();
         }
 

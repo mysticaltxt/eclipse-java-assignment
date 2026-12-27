@@ -20,4 +20,18 @@
 
 .shop-button:pressed {
     -fx-background-color: #000000, #aaaaaa, #555555, #6f6f6f;
+
+}
+	
+.progress-bar > .track {
+	-fx-background-color: black, #1e2b12;
+	-fx-background-insets: 0, 2;
+	-fx-background-radius: 10;
+}
+	
+.progress-bar > .bar {
+	-fx-background-color: #80ff20;
+	-fx-background-insets: 2;
+	-fx-background-radius: 10;
+	-fx-padding: 6;
 }

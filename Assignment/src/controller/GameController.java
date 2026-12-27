@@ -1,24 +1,25 @@
 package controller;
 
-import application.GoldenShell;
 import javafx.animation.KeyFrame;
+import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.control.Tooltip;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.util.Duration;
 
-import java.io.IOException;
-
+// application imports
+import application.GoldenShell;
 import application.Rebirth;
 import application.GameEvent;
+import application.Constants;
 import application.Currency;
 import application.GameState;
-import application.SwitchScene;
 import application.Upgrades;
 
 public class GameController {
@@ -28,7 +29,6 @@ public class GameController {
 	@FXML private Label shellLabel;
 	@FXML private Label goldenShellLabel;
 	@FXML private Label goldenChanceLabel;
-	@FXML private Label goldenMessageLabel;
 	@FXML private Label fishLabel;
 	@FXML private Label planksLabel;
 	@FXML private Label coins;
@@ -37,23 +37,36 @@ public class GameController {
 	@FXML private Button rebirthButton;
 	@FXML private Label rebirthLabel;
 	@FXML private Label rebirthMessageLabel;
-	private SwitchScene switcher = new SwitchScene();
+	@FXML private ProgressBar eventBar;
 	private static Timeline timeline;
+	private Timeline barTimeline;
+	PauseTransition wait = new PauseTransition(Duration.seconds(2));
 	
 	@FXML
 	private void initialize() {
 		String css = getClass().getResource("/shop.css").toExternalForm();
         shopBox.getStylesheets().add(css);
         tabBox.getStylesheets().add(css);
+        eventBar.getStylesheets().add(css);
+        
         Font.loadFont(getClass().getResourceAsStream("/fonts/Minecraft.ttf"), 10);
         
         // creates upgrade tabs for each currency type
         for (Currency c : Currency.values()) {
-            Button tab = new Button(c.toString());
+        	Button tab;
+        	if (c.toString() == "GOLDEN_SHELL") {
+        		continue;
+        	}
+        	
+        	else {
+        		tab = new Button(c.toString());
+        	}
+        	
             tab.setMaxWidth(Double.MAX_VALUE);
             tab.getStyleClass().add("shop-button");
             tab.setOnAction(e -> showShop(c));
             tabBox.getChildren().add(tab);
+            Animations.slideOnHover(tab, 70);
         }
         
      // Display the player's rebirth count when the game starts
@@ -84,6 +97,11 @@ public class GameController {
 	            showShop(u.getCostType());
 	        });
 	        shopBox.getChildren().add(button);
+	        
+	        // this makes it so each upgrade only show after buying the previous upgrade
+	        if (u.getLevel() == 0) {
+	        	break;
+	        }
 	    }
 	}
 	
@@ -119,6 +137,7 @@ public class GameController {
         return text;
     }
 	
+    // ================== on clicks ==================
 	@FXML
 	private void onShellClick() {
 		// updates the score based on current shellsPerClick
@@ -126,30 +145,38 @@ public class GameController {
 	    long clickAmount = GameState.shellsPerClick * GameEvent.getMultiplier();
 		GameState.wallet.merge(Currency.SHELL, clickAmount, (a, b) -> a + b);
 		
-		// Check for golden shell
-		checkGoldenShell();
+		GoldenShell.tryDrop();
 		updateScore();
 	}
 	
 	@FXML
 	private void onEventClick() {
-
 	    if (GameEvent.isActive()) {
 	        eventMessageLabel.setText("Event is already active!");
 	        return;
 	    }
 
 	    if (GameEvent.activate()) {
-	        eventMessageLabel.setText("2X Click Event Activated! 30 seconds!");
+	    	startEventBar(30);
 	        
 	    } else {
-	        eventMessageLabel.setText("Not enough Golden Shells! Need 5.");
+	        eventMessageLabel.setText("Not enough Golden Shells! Need " + Constants.eventCost);
+
+	        // gives the player time to read the message above
+	        wait.setOnFinished(e -> {
+	            eventMessageLabel.setText("2X Click Event (30 seconds)");
+	        });
+	        wait.play();
+	        
 	    }
 	    updateScore();
 	}
 	
     @FXML
     private void onRebirthClick() {
+    	rebirthMessageLabel.setWrapText(true);
+    	rebirthMessageLabel.setMaxWidth(150);
+    	
         // Attempt to perform rebirth
         if (Rebirth.tryRebirth()) {
             // Display successful rebirth message
@@ -158,6 +185,12 @@ public class GameController {
         } else {
             // Display insufficient currency message
             rebirthMessageLabel.setText("Need 100,000 Shells, 10,000 Fish and 1,000 Planks!");
+            
+	        wait.setOnFinished(e -> {
+	        	rebirthMessageLabel.setAlignment(Pos.CENTER);
+	            rebirthMessageLabel.setText("Rebirth");
+	        });
+	        wait.play();
         }
         
         // Update the rebirth count
@@ -168,22 +201,15 @@ public class GameController {
         showShop(Currency.SHELL);
         updateEventDisplay();
     }
+    // ===============================================
 	
-	// check golden shell reward
-	private void checkGoldenShell() {
-	    if (GoldenShell.tryDrop()) {
-	    	goldenMessageLabel.setText("+1 Golden Shell!");
+    
 
-	    } else {
-	    	goldenMessageLabel.setText("");
-	    }
-	}
-	
 	// updates all labels
 	private void updateScore() {
         shellLabel.setText("Shells: " + GameState.wallet.getOrDefault(Currency.SHELL, 0L));
         fishLabel.setText("Fish: " + GameState.wallet.getOrDefault(Currency.FISH, 0L));
-        planksLabel.setText("Wood: " + GameState.wallet.getOrDefault(Currency.PLANKS, 0L));
+        planksLabel.setText("Planks: " + GameState.wallet.getOrDefault(Currency.PLANKS, 0L));
         goldenChanceLabel.setText(
 	            "Golden Chance: " + GoldenShell.getChancePercent() + "%");
 	    goldenShellLabel.setText(
@@ -199,6 +225,7 @@ public class GameController {
 	    	eventMessageLabel.setText("2X Click Event (30 seconds)");
 	    }
 	}
+	
 	// start earning passive income
     private void startIncome() {
     	if (timeline != null) {
@@ -209,20 +236,28 @@ public class GameController {
             GameState.income.forEach((c, amount) ->
                     GameState.wallet.merge(c, amount, (a, b) -> a + b));
             updateScore();
-            updateEventDisplay();
         }));
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }
     
-    // switches UIs 
-    @FXML
-    private void onUpgradeClick(ActionEvent event) throws IOException {
-        switcher.switchtoSceneUpgrade(event);
-    }
+    private void startEventBar(int seconds) {
+        if (barTimeline != null) {
+        	barTimeline.stop();
+        }
 
-    @FXML
-    private void onProductionClick(ActionEvent event) throws IOException {
-        switcher.switchtoSceneProduction(event);
+        eventBar.setProgress(1);   // start full
+        eventBar.setVisible(true);
+
+        int steps = seconds * 10;  // 10 updates per second
+
+        barTimeline = new Timeline(new KeyFrame(Duration.millis(100), e -> {
+            eventBar.setProgress(eventBar.getProgress() - 1.0 / steps);
+            updateEventDisplay();
+        }));
+        barTimeline.setCycleCount(steps);
+        barTimeline.setOnFinished(e -> eventBar.setVisible(false));
+        barTimeline.play();
     }
+    
 }
