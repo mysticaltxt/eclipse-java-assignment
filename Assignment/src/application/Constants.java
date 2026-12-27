@@ -9,5 +9,5 @@ public class Constants {
 	// rebirth requirements
 	public static long rebirthShellCost = 10000L;
 	public static long rebirthFishCost = 1000L;
-	public static long rebirthWoodCost = 500L;
+	public static long rebirthWoodCost = 100L;
 }
