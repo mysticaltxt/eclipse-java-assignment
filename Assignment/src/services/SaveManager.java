@@ -1,6 +1,9 @@
-package application;
+package services;
 
 import java.io.*;
+import application.GameState;
+import application.Currency;
+import application.Upgrades;
 import java.nio.file.*;
 import java.util.Properties;
 
